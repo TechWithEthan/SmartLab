@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SMART LAB Director Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="Director.css">
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+
+    <div class="logo">
+        SMART LAB
+    </div>
+
+    <ul class="menu">
+        <li><a href="Director.html" class="active">🏠 Dashboard</a></li>
+        <li><a href="Students.html">👨‍🎓 Students</a></li>
+        <li><a href="Faculty.html">👨‍🏫 Faculty</a></li>
+        <li><a href="Infrastructure.html">📹 Infrastructure</a></li>
+        <li><a href="Network.html">🌐 Network</a></li>
+        <li><a href="Meetings.html">📅 Meetings</a></li>
+        <li><a href="Budget.html">💰 Budget</a></li>
+        <li><a href="Reports.html">📊 Reports</a></li>
+        <li><a href="Settings.html">⚙ Settings</a></li>
+        <li><a href="Attendance.html">📝 Attendance</a></li>
+        <li><a href="StaffManagement.html">👥 Staff Management</a></li>
+        <li><a href="Security.html">🔒 Security</a></li>
+        <li><a href="Assets.html">💻 Assets</a></li>
+        <li><a href="EnergyMonitoring.html">🌱 Energy Monitoring</a></li>
+        <li><a href="Analytics.html">📈 Analytics</a></li>
+        <li><a href="Alerts.html">🚨 Alerts</a></li>
+        <li><a href="DirectorPanel.html">👔 Director Panel</a></li>
+    </ul>
+
+</div>
+
+<!-- Main Content -->
+<div class="main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+
+        <div class="title">
+            <h1>Director Executive Dashboard</h1>
+            <p>Institution Performance & Infrastructure Monitoring</p>
+        </div>
+
+        <div class="profile">
+            <div class="avatar">D</div>
+            <div>
+                <h3>Director</h3>
+                <p>SMART LAB</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpis">
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <div class="counter" data-target="12458">0</div>
+        </div>
+
+        <div class="card">
+            <h3>Total Faculty</h3>
+            <div class="counter" data-target="326">0</div>
+        </div>
+
+        <div class="card">
+            <h3>Smart Devices</h3>
+            <div class="counter" data-target="2840">0</div>
+        </div>
+
+        <div class="card">
+            <h3>Network Uptime %</h3>
+            <div class="counter" data-target="99">0</div>
+        </div>
+
+    </div>
+
+    <!-- Meetings -->
+    <div class="table-card">
+
+        <h2>Upcoming Meetings</h2>
+
+        <table>
+
+            <tr>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Meeting</th>
+                <th>Venue</th>
+            </tr>
+
+            <tr>
+                <td>05 Jun 2026</td>
+                <td>10:00 AM</td>
+                <td>Board Review</td>
+                <td>Conference Hall</td>
+            </tr>
+
+            <tr>
+                <td>07 Jun 2026</td>
+                <td>02:00 PM</td>
+                <td>Faculty Meeting</td>
+                <td>Room A</td>
+            </tr>
+
+            <tr>
+                <td>10 Jun 2026</td>
+                <td>11:00 AM</td>
+                <td>Infrastructure Review</td>
+                <td>Director Office</td>
+            </tr>
+
+        </table>
+
+        <button class="report-btn" onclick="generateReport()">
+            📄 Generate Executive Report
+        </button>
+
+    </div>
+
+    <!-- Infrastructure -->
+    <h2 style="margin-bottom:20px;">Infrastructure Status</h2>
+
+    <div class="infra">
+
+        <div class="infra-card">
+            <h3>CCTV Cameras</h3>
+            <div class="status">148/150</div>
+        </div>
+
+        <div class="infra-card">
+            <h3>Computers</h3>
+            <div class="status">1187</div>
+        </div>
+
+        <div class="infra-card">
+            <h3>Wi-Fi APs</h3>
+            <div class="status">65</div>
+        </div>
+
+        <div class="infra-card">
+            <h3>AC Units</h3>
+            <div class="status">94</div>
+        </div>
+
+        <div class="infra-card">
+            <h3>Classrooms</h3>
+            <div class="status">48</div>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="Director.js"></script>
+
+</body>
+</html>

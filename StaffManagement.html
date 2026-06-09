@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMART LAB Staff Directory</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+:root{
+    --primary:#0f4c81;
+    --secondary:#42a5f5;
+    --accent:#ff9800;
+    --background:#eef4f9;
+}
+
+body{
+    background:linear-gradient(135deg,#0f4c81,#42a5f5);
+    min-height:100vh;
+    color:#333;
+    overflow-x:hidden;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+.topbar{
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(10px);
+    padding:20px 40px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.topbar h1{
+    color:var(--primary);
+}
+
+.navbar{
+    background:rgba(15,76,129,.95);
+    color:white;
+    padding:15px 40px;
+}
+
+.navbar ul{
+    list-style:none;
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.navbar li{
+    cursor:pointer;
+}
+
+.container{
+    max-width:1400px;
+    margin:30px auto;
+    display:grid;
+    grid-template-columns:300px 1fr;
+    gap:25px;
+    padding:0 20px;
+}
+
+.sidebar{
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(10px);
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+    height:fit-content;
+}
+
+.sidebar h3{
+    color:var(--primary);
+    margin-bottom:20px;
+}
+
+.sidebar input,
+.sidebar select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    margin-bottom:15px;
+}
+
+.search-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:var(--accent);
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.directory{
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(10px);
+    border-radius:15px;
+    padding:30px;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+.directory h2{
+    color:var(--primary);
+    margin-bottom:25px;
+}
+
+.staff-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+    gap:20px;
+}
+
+.staff-card{
+    display:flex;
+    gap:15px;
+    padding:20px;
+    border-radius:15px;
+    background:white;
+    border-left:5px solid var(--secondary);
+    transition:.3s;
+}
+
+.staff-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.avatar{
+    width:80px;
+    height:80px;
+    border-radius:15px;
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:32px;
+}
+
+.staff-info h3{
+    margin-bottom:5px;
+}
+
+.role{
+    color:#666;
+    margin-bottom:8px;
+}
+
+.location{
+    color:var(--primary);
+    font-size:14px;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.staff-info p{
+    font-size:14px;
+    margin-bottom:4px;
+}
+
+.profile-btn{
+    display:inline-block;
+    margin-top:10px;
+    padding:8px 15px;
+    background:var(--accent);
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+}
+
+footer{
+    margin-top:40px;
+    background:rgba(15,76,129,.95);
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+@media(max-width:900px){
+
+.container{
+    grid-template-columns:1fr;
+}
+
+.staff-grid{
+    grid-template-columns:1fr;
+}
+
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+    <h1>SMART LAB</h1>
+</div>
+
+<div class="navbar">
+    <ul>
+        <li>Home</li>
+        <li>Staff Directory</li>
+        <li>Departments</li>
+        <li>Faculty</li>
+        <li>Operations</li>
+        <li>Activities</li>
+    </ul>
+</div>
+
+<div class="container">
+
+    <div class="sidebar">
+        <h3>Search Staff Directory</h3>
+
+        <input type="text" id="searchInput" placeholder="Search by Name">
+
+        <select>
+            <option>Department</option>
+            <option>Web Development</option>
+            <option>Programming</option>
+            <option>Design</option>
+        </select>
+
+        <select>
+            <option>Expertise</option>
+            <option>HTML</option>
+            <option>CSS</option>
+            <option>JavaScript</option>
+        </select>
+
+        <button class="search-btn">
+            Search
+        </button>
+    </div>
+
+    <div class="directory">
+
+        <h2>SMART LAB Staff Directory</h2>
+
+        <div class="staff-grid">
+
+            <div class="staff-card">
+                <div class="avatar">👨‍💻</div>
+                <div class="staff-info">
+                    <h3>Maria Tellas</h3>
+                    <div class="role">Full-Time Web Designer</div>
+                    <div class="location">Xavier's College, Mahim</div>
+                    <p>Former Faculty at Stripes Academy</p>
+                    <p>Former Faculty at St. Xavier's Campus</p>
+                    <p>Expert in HTML, CSS & JavaScript</p>
+                    <a href="#" class="profile-btn">View Profile</a>
+                </div>
+            </div>
+
+            <div class="staff-card">
+                <div class="avatar">👩‍🏫</div>
+                <div class="staff-info">
+                    <h3>Radhika Ms</h3>
+                    <div class="role">Academic Coordinator</div>
+                    <div class="location">SMART LAB</div>
+                    <p>Student Guidance Specialist</p>
+                    <p>Academic Management</p>
+                    <p>Educational Leadership</p>
+                    <a href="#" class="profile-btn">View Profile</a>
+                </div>
+            </div>
+
+            <div class="staff-card">
+                <div class="avatar">🖥️</div>
+                <div class="staff-info">
+                    <h3>Technology Team</h3>
+                    <div class="role">Systems Administration</div>
+                    <div class="location">SMART LAB IT Division</div>
+                    <p>Network Management</p>
+                    <p>Server Operations</p>
+                    <p>Infrastructure Support</p>
+                    <a href="#" class="profile-btn">View Profile</a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 SMART LAB Staff Management System
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.179.1/build/three.min.js"></script>
+
+<script>
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("keyup", function(){
+
+    const filter = this.value.toLowerCase();
+
+    const cards = document.querySelectorAll(".staff-card");
+
+    cards.forEach(card => {
+
+        const text = card.innerText.toLowerCase();
+
+        card.style.display =
+            text.includes(filter)
+            ? "flex"
+            : "none";
+
+    });
+
+});
+
+// Three.js Background
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+75,
+window.innerWidth/window.innerHeight,
+0.1,
+1000
+);
+
+const renderer = new THREE.WebGLRenderer({
+alpha:true,
+antialias:true
+});
+
+renderer.setSize(
+window.innerWidth,
+window.innerHeight
+);
+
+document.body.appendChild(renderer.domElement);
+
+const geometry =
+new THREE.BufferGeometry();
+
+const vertices = [];
+
+for(let i=0;i<1500;i++){
+
+vertices.push(
+(Math.random()-0.5)*80,
+(Math.random()-0.5)*80,
+(Math.random()-0.5)*80
+);
+
+}
+
+geometry.setAttribute(
+'position',
+new THREE.Float32BufferAttribute(vertices,3)
+);
+
+const material =
+new THREE.PointsMaterial({
+color:0xffffff,
+size:0.12
+});
+
+const particles =
+new THREE.Points(
+geometry,
+material
+);
+
+scene.add(particles);
+
+camera.position.z = 25;
+
+function animate(){
+
+requestAnimationFrame(animate);
+
+particles.rotation.y += 0.0008;
+particles.rotation.x += 0.0003;
+
+renderer.render(
+scene,
+camera
+);
+
+}
+
+animate();
+
+window.addEventListener(
+'resize',
+()=>{
+
+camera.aspect =
+window.innerWidth /
+window.innerHeight;
+
+camera.updateProjectionMatrix();
+
+renderer.setSize(
+window.innerWidth,
+window.innerHeight
+);
+
+}
+);
+</script>
+
+</body>
+</html>

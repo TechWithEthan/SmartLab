@@ -1,0 +1,452 @@
+
+/* ===================================
+   GLOBAL
+=================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+
+    background:
+    linear-gradient(135deg,#ecfdf5,#dcfce7,#f0fdf4);
+
+    color:#14532d;
+    overflow-x:hidden;
+}
+
+/* ===================================
+   SIDEBAR
+=================================== */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+
+    width:270px;
+    height:100vh;
+
+    background:
+    linear-gradient(180deg,#14532d,#166534,#15803d);
+
+    padding:30px 20px;
+
+    color:white;
+
+    overflow-y:auto;
+
+    box-shadow:8px 0 25px rgba(0,0,0,0.1);
+}
+
+.logo h2{
+    font-size:32px;
+    font-weight:700;
+}
+
+.logo span{
+    color:#bbf7d0;
+}
+
+.logo p{
+    color:#d1fae5;
+    margin-top:6px;
+    font-size:14px;
+}
+
+/* MENU */
+
+.menu{
+    margin-top:40px;
+}
+
+.menu a{
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    text-decoration:none;
+    color:#ecfdf5;
+
+    padding:15px 18px;
+    margin-bottom:14px;
+
+    border-radius:16px;
+
+    transition:0.3s;
+}
+
+.menu a:hover{
+    background:rgba(255,255,255,0.1);
+    transform:translateX(5px);
+}
+
+.menu .active{
+    background:
+    linear-gradient(135deg,#22c55e,#16a34a);
+}
+
+/* COMPANY CARD */
+
+.company-box{
+    margin-top:40px;
+
+    background:rgba(255,255,255,0.08);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    padding:22px;
+
+    border-radius:22px;
+}
+
+.company-box h5{
+    margin-bottom:10px;
+}
+
+.company-box p{
+    color:#dcfce7;
+    font-size:14px;
+    line-height:1.8;
+}
+
+/* ===================================
+   MAIN
+=================================== */
+
+.main{
+    margin-left:270px;
+    padding:30px;
+}
+
+/* TOPBAR */
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:35px;
+
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.topbar h1{
+    font-size:38px;
+    font-weight:700;
+}
+
+.topbar p{
+    color:#4d7c0f;
+    margin-top:5px;
+}
+
+/* RIGHT SIDE */
+
+.right-side{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+/* SEARCH */
+
+.search-box{
+    background:white;
+
+    padding:12px 18px;
+
+    border-radius:18px;
+
+    box-shadow:0 10px 20px rgba(0,0,0,0.05);
+}
+
+.search-box input{
+    border:none;
+    outline:none;
+    width:240px;
+}
+
+/* ICONS */
+
+.notification,
+.profile{
+    width:52px;
+    height:52px;
+
+    border-radius:18px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:white;
+
+    box-shadow:0 10px 20px rgba(0,0,0,0.05);
+
+    font-size:20px;
+}
+
+.profile{
+    background:
+    linear-gradient(135deg,#22c55e,#15803d);
+
+    color:white;
+    font-weight:700;
+}
+
+/* ===================================
+   STATS
+=================================== */
+
+.stats-card{
+    background:white;
+
+    border-radius:30px;
+
+    padding:25px;
+
+    box-shadow:0 12px 25px rgba(0,0,0,0.05);
+
+    transition:0.3s;
+
+    height:100%;
+}
+
+.stats-card:hover{
+    transform:translateY(-8px);
+}
+
+.icon-box{
+    width:65px;
+    height:65px;
+
+    border-radius:20px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+
+    font-size:26px;
+
+    margin-bottom:18px;
+}
+
+.green{
+    background:
+    linear-gradient(135deg,#22c55e,#15803d);
+}
+
+.lightgreen{
+    background:
+    linear-gradient(135deg,#4ade80,#16a34a);
+}
+
+.eco{
+    background:
+    linear-gradient(135deg,#84cc16,#4d7c0f);
+}
+
+.forest{
+    background:
+    linear-gradient(135deg,#166534,#14532d);
+}
+
+.stats-card h6{
+    color:#4d7c0f;
+}
+
+.stats-card h2{
+    margin-top:10px;
+    font-size:40px;
+    font-weight:700;
+}
+
+/* ===================================
+   TABLE
+=================================== */
+
+.table-box{
+    background:white;
+
+    border-radius:30px;
+
+    padding:28px;
+
+    margin-top:35px;
+
+    box-shadow:0 12px 25px rgba(0,0,0,0.05);
+}
+
+.table thead{
+    background:#f0fdf4;
+}
+
+.table th{
+    color:#4d7c0f;
+    border:none;
+    padding:18px;
+}
+
+.table td{
+    padding:18px;
+    vertical-align:middle;
+    border-color:#dcfce7;
+}
+
+.table tr:hover{
+    background:#f0fdf4;
+}
+
+/* EMPLOYEE */
+
+.employee{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.avatar{
+    width:50px;
+    height:50px;
+
+    border-radius:16px;
+
+    background:
+    linear-gradient(135deg,#22c55e,#15803d);
+
+    color:white;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-weight:700;
+}
+
+/* BUTTON */
+
+.btn-eco{
+    background:
+    linear-gradient(135deg,#22c55e,#15803d);
+
+    border:none;
+    color:white;
+
+    border-radius:14px;
+}
+
+.btn-eco:hover{
+    opacity:0.9;
+    color:white;
+}
+
+/* ===================================
+   CHART + PERFORMANCE
+=================================== */
+
+.chart-box,
+.performance-box{
+    background:white;
+
+    border-radius:30px;
+
+    padding:30px;
+
+    margin-top:35px;
+
+    box-shadow:0 12px 25px rgba(0,0,0,0.05);
+}
+
+.progress{
+    height:12px;
+    border-radius:30px;
+}
+
+/* ===================================
+   ECO BANNER
+=================================== */
+
+.eco-banner{
+    margin-top:35px;
+
+    background:
+    linear-gradient(135deg,#22c55e,#15803d);
+
+    color:white;
+
+    padding:35px;
+
+    border-radius:30px;
+
+    position:relative;
+    overflow:hidden;
+}
+
+.eco-banner::before{
+    content:'🌿';
+
+    position:absolute;
+
+    right:30px;
+    top:20px;
+
+    font-size:100px;
+
+    opacity:0.15;
+}
+
+.eco-banner h2{
+    margin-bottom:15px;
+}
+
+.eco-banner p{
+    color:#dcfce7;
+    line-height:1.8;
+}
+
+/* ===================================
+   MODAL
+=================================== */
+
+.modal-content{
+    border:none;
+    border-radius:24px;
+}
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+
+@media(max-width:992px){
+
+    .sidebar{
+        position:relative;
+        width:100%;
+        height:auto;
+    }
+
+    .main{
+        margin-left:0;
+    }
+
+}
+
+@media(max-width:700px){
+
+    .topbar h1{
+        font-size:28px;
+    }
+
+    .search-box input{
+        width:140px;
+    }
+
+}

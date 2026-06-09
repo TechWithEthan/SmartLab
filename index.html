@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SMARTLAB AI OS</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --primary:#3b82f6;
+    --secondary:#8b5cf6;
+    --cyan:#06b6d4;
+    --glass:rgba(255,255,255,0.05);
+    --border:rgba(255,255,255,0.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Plus Jakarta Sans',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#020617;
+    overflow-x:hidden;
+    color:white;
+    position:relative;
+
+    background-image:
+    radial-gradient(circle at 20% 20%, rgba(59,130,246,0.25), transparent 25%),
+    radial-gradient(circle at 80% 30%, rgba(139,92,246,0.20), transparent 25%),
+    radial-gradient(circle at 50% 80%, rgba(6,182,212,0.18), transparent 30%),
+    linear-gradient(to bottom,#020617,#081120,#020617);
+
+    background-attachment:fixed;
+}
+
+/* AI GRID */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+
+    background:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+
+    background-size:60px 60px;
+    animation:gridMove 20s linear infinite;
+    z-index:-2;
+}
+
+/* GLOW EFFECT */
+
+body::after{
+    content:"";
+    position:fixed;
+    width:700px;
+    height:700px;
+
+    background:radial-gradient(circle,
+    rgba(59,130,246,0.22),
+    rgba(139,92,246,0.12),
+    transparent 70%);
+
+    top:-200px;
+    right:-100px;
+
+    filter:blur(60px);
+    animation:orbFloat 10s ease-in-out infinite alternate;
+
+    z-index:-1;
+}
+
+/* PARTICLES */
+
+.ai-particles{
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.ai-particles span{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:#60a5fa;
+    border-radius:50%;
+    box-shadow:0 0 12px #60a5fa;
+    animation:particleMove linear infinite;
+}
+
+.ai-particles span:nth-child(1){left:10%;animation-duration:18s;}
+.ai-particles span:nth-child(2){left:20%;animation-duration:22s;}
+.ai-particles span:nth-child(3){left:35%;animation-duration:17s;}
+.ai-particles span:nth-child(4){left:50%;animation-duration:25s;}
+.ai-particles span:nth-child(5){left:65%;animation-duration:19s;}
+.ai-particles span:nth-child(6){left:80%;animation-duration:21s;}
+.ai-particles span:nth-child(7){left:92%;animation-duration:23s;}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    position:fixed;
+    top:0;
+    z-index:1000;
+
+    padding:25px 7%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:rgba(2,6,23,0.7);
+    backdrop-filter:blur(20px);
+
+    border-bottom:1px solid var(--border);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:800;
+
+    background:linear-gradient(to right,#60a5fa,#a78bfa);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+nav ul{
+    display:flex;
+    gap:35px;
+    list-style:none;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#94a3b8;
+    transition:0.3s;
+    font-weight:600;
+}
+
+nav ul li a:hover{
+    color:white;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:150px 7% 100px;
+    gap:60px;
+}
+
+.hero-text{
+    flex:1;
+}
+
+.hero-text h1{
+    font-size:75px;
+    line-height:1;
+    margin-bottom:30px;
+    font-weight:800;
+
+    text-shadow:
+    0 0 15px rgba(59,130,246,0.3),
+    0 0 40px rgba(139,92,246,0.2);
+}
+
+.hero-text h1 span{
+    background:linear-gradient(to right,#3b82f6,#06b6d4);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-text p{
+    font-size:20px;
+    color:#94a3b8;
+    max-width:650px;
+    margin-bottom:40px;
+}
+
+/* BUTTONS */
+
+.buttons{
+    display:flex;
+    gap:20px;
+}
+
+.btn{
+    padding:18px 36px;
+    border-radius:14px;
+    text-decoration:none;
+    font-weight:700;
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.btn::before{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.25),
+        transparent
+    );
+
+    top:-50%;
+    left:-100%;
+    transform:rotate(25deg);
+
+    transition:0.8s;
+}
+
+.btn:hover::before{
+    left:100%;
+}
+
+.primary{
+    background:white;
+    color:#020617;
+}
+
+.secondary{
+    border:1px solid var(--border);
+    background:rgba(255,255,255,0.05);
+    color:white;
+}
+
+.btn:hover{
+    transform:translateY(-6px);
+}
+
+/* 3D DASHBOARD */
+
+.hero-3d{
+    flex:1;
+    perspective:1500px;
+}
+
+.dashboard{
+    background:rgba(15,23,42,0.65);
+    backdrop-filter:blur(25px);
+
+    border-radius:35px;
+    border:1px solid var(--border);
+
+    padding:35px;
+
+    transform-style:preserve-3d;
+
+    transform:
+    rotateY(-18deg)
+    rotateX(10deg);
+
+    box-shadow:
+    0 40px 80px rgba(0,0,0,0.5),
+    0 0 60px rgba(59,130,246,0.12);
+
+    animation:float 6s ease-in-out infinite;
+}
+
+.top-bar{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:30px;
+}
+
+.bar-group{
+    display:flex;
+    gap:8px;
+}
+
+.circle{
+    width:12px;
+    height:12px;
+    border-radius:50%;
+}
+
+.red{background:#ef4444;}
+.yellow{background:#f59e0b;}
+.green{background:#10b981;}
+
+.live{
+    color:#4ade80;
+    font-weight:700;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.stat-card{
+    background:rgba(255,255,255,0.04);
+    padding:25px;
+    border-radius:24px;
+    border:1px solid rgba(255,255,255,0.05);
+    transition:0.4s;
+}
+
+.stat-card:hover{
+    transform:translateY(-10px) scale(1.03);
+    border-color:#3b82f6;
+}
+
+.stat-card h2{
+    font-size:38px;
+    margin-top:10px;
+}
+
+.stat-card p{
+    color:#94a3b8;
+}
+
+/* SECTION */
+
+.section{
+    padding:100px 7%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.section-title h2{
+    font-size:50px;
+    margin-bottom:20px;
+}
+
+.section-title p{
+    color:#94a3b8;
+    font-size:18px;
+}
+
+/* CARDS */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:30px;
+    padding:40px;
+    backdrop-filter:blur(20px);
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+
+    width:180px;
+    height:180px;
+
+    background:linear-gradient(to right,#3b82f644,#06b6d444);
+
+    border-radius:50%;
+
+    top:-70px;
+    right:-70px;
+}
+
+.card:hover{
+    transform:translateY(-12px) rotateX(4deg);
+    border-color:#3b82f6;
+}
+
+.icon{
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+.card h3{
+    font-size:24px;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#94a3b8;
+}
+
+/* TABLE */
+
+.table-box{
+    overflow-x:auto;
+    border-radius:25px;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,0.03);
+    backdrop-filter:blur(20px);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    padding:25px;
+    text-align:left;
+    color:#94a3b8;
+    background:rgba(255,255,255,0.03);
+}
+
+td{
+    padding:25px;
+    border-top:1px solid rgba(255,255,255,0.05);
+}
+
+.status{
+    padding:8px 16px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:700;
+}
+
+.active{
+    background:#10b98122;
+    color:#4ade80;
+}
+
+.alert{
+    background:#ef444422;
+    color:#f87171;
+}
+
+/* FOOTER */
+
+footer{
+    padding:40px;
+    text-align:center;
+    color:#64748b;
+    border-top:1px solid var(--border);
+}
+
+/* ANIMATIONS */
+
+@keyframes float{
+    0%,100%{
+        transform:
+        rotateY(-18deg)
+        rotateX(10deg)
+        translateY(0px);
+    }
+
+    50%{
+        transform:
+        rotateY(-15deg)
+        rotateX(8deg)
+        translateY(-20px);
+    }
+}
+
+@keyframes particleMove{
+    0%{
+        transform:translateY(100vh) scale(0);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-100px) scale(1.5);
+        opacity:0;
+    }
+}
+
+@keyframes gridMove{
+    0%{
+        transform:translateY(0px);
+    }
+
+    100%{
+        transform:translateY(60px);
+    }
+}
+
+@keyframes orbFloat{
+    0%{
+        transform:translateY(0px) translateX(0px);
+    }
+
+    100%{
+        transform:translateY(80px) translateX(-60px);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero-text h1{
+        font-size:52px;
+    }
+
+    .buttons{
+        justify-content:center;
+    }
+
+    .dashboard{
+        transform:none;
+        animation:none;
+    }
+
+    nav ul{
+        display:none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PARTICLES -->
+
+<div class="ai-particles">
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">SMARTLAB.AI</div>
+
+<ul>
+<li><a href="login.html">Dashboard</a></li>
+<li><a href="faculty.html">Faculty</a></li>
+<li><a href="labs.html">Labs</a></li>
+<li><a href="analytics.html">Analytics</a></li>
+<li><a href="login.html">Admin</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="dashboard">
+
+<div class="hero-text">
+
+<h1>
+Future AI <span>College OS</span>
+</h1>
+
+<p>
+Smart AI-powered laboratory and campus monitoring system for colleges with futuristic analytics and intelligent automation.
+</p>
+<div class="buttons">
+
+<a href="Launch AI System.html" class="btn primary">
+Launch AI System
+</a>
+
+<a href="login.html" class="btn secondary">
+Admin Panel
+</a>
+
+</div>
+
+</div>
+
+<!-- 3D DASHBOARD -->
+
+<div class="hero-3d">
+
+<div class="dashboard">
+
+<div class="top-bar">
+
+<div class="bar-group">
+<div class="circle red"></div>
+<div class="circle yellow"></div>
+<div class="circle green"></div>
+</div>
+
+<div class="live">● AI ACTIVE</div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-card">
+<p>Online Labs</p>
+<h2>24</h2>
+</div>
+
+<div class="stat-card">
+<p>Faculty Active</p>
+<h2>112</h2>
+</div>
+
+<div class="stat-card">
+<p>Students Online</p>
+<h2>2.4K</h2>
+</div>
+
+<div class="stat-card">
+<p>System Health</p>
+<h2>99%</h2>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FACULTY -->
+
+<section class="section" id="faculty">
+
+<div class="section-title">
+<h2>Faculty Management</h2>
+<p>AI tools designed for teachers and technical staff.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">👨‍🏫</div>
+<h3>Faculty Access</h3>
+<p>Manage attendance, reports and classroom systems securely.</p>
+</div>
+
+<div class="card">
+<div class="icon">🖥️</div>
+<h3>Computer Monitoring</h3>
+<p>Track all computers and monitor lab performance in real-time.</p>
+</div>
+
+<div class="card">
+<div class="icon">📡</div>
+<h3>Network Control</h3>
+<p>Monitor internet activity and bandwidth across all laboratories.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- LABS -->
+
+<section class="section" id="labs">
+
+<div class="section-title">
+<h2>Laboratory Systems</h2>
+<p>Manage and monitor all college laboratories with AI tracking.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">💻</div>
+<h3>Computer Lab</h3>
+<p>Monitor system performance and software usage in real-time.</p>
+</div>
+
+<div class="card">
+<div class="icon">🧪</div>
+<h3>Science Laboratory</h3>
+<p>Track lab equipment and experiment resources digitally.</p>
+</div>
+
+<div class="card">
+<div class="icon">🤖</div>
+<h3>Robotics Center</h3>
+<p>AI-powered robotics monitoring with smart automation controls.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ANALYTICS -->
+
+<section class="section" id="analytics">
+
+<div class="section-title">
+<h2>Infrastructure Analytics</h2>
+<p>Real-time infrastructure overview powered by AI analytics.</p>
+</div>
+
+<div class="table-box">
+
+<table>
+
+<thead>
+<tr>
+<th>Department</th>
+<th>Status</th>
+<th>Systems</th>
+<th>Uptime</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>Computer Science Lab</td>
+<td><span class="status active">ONLINE</span></td>
+<td>120 Systems</td>
+<td>99.9%</td>
+</tr>
+
+<tr>
+<td>AI Research Center</td>
+<td><span class="status active">ACTIVE</span></td>
+<td>42 Systems</td>
+<td>98.5%</td>
+</tr>
+
+<tr>
+<td>Robotics Laboratory</td>
+<td><span class="status alert">ALERT</span></td>
+<td>30 Systems</td>
+<td>91.2%</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- ADMIN -->
+
+<section class="section" id="admin">
+
+<div class="section-title">
+<h2>Admin Control Center</h2>
+<p>Centralized administration tools for institutional management.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">👨‍💼</div>
+<h3>Manage Staff</h3>
+<p>Add, remove and control faculty and technical staff accounts.</p>
+</div>
+
+<div class="card">
+<div class="icon">🔒</div>
+<h3>Security Access</h3>
+<p>Control system permissions and campus security settings.</p>
+</div>
+
+<div class="card">
+<div class="icon">📊</div>
+<h3>Reports & Logs</h3>
+<p>Generate infrastructure reports and monitor institutional activity.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+© 2026 SMARTLAB AI OS — Advanced College Staff & Admin Monitoring Platform
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SMARTLAB LOGIN</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="left">
+
+        <div class="branding">
+            <h1>SMARTLAB</h1>
+
+            <p>
+                Office Monitoring & Internet Usage Portal for
+                administrators and staff members.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right">
+
+        <div class="login-box">
+
+            <!-- HEADER -->
+            <div class="portal-header">
+
+                <div class="office-badge">
+                    OFFICE PORTAL
+                </div>
+
+                <div class="avatar">
+                    👨‍💼
+                </div>
+
+                <h2>SMARTLAB LOGIN</h2>
+
+                <p>
+                    Secure access for administrators and staff.
+                </p>
+
+                <div class="office-status">
+                    ● System Online
+                </div>
+
+            </div>
+
+            <!-- LOGIN FORM -->
+<form action="/login" method="POST">
+
+                        <div class="input-group">
+                    <label>Username</label>
+
+                    <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter username"
+                    required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+
+                    <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter password"
+                    required>
+                </div>
+
+                <button type="submit">
+                    LOGIN
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</body>
+</html>

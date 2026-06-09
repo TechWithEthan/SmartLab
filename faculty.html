@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SMART LAB - FACULTY</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+body::before{
+    content:'';
+    position:fixed;
+    width:200%;
+    height:200%;
+    background:
+    radial-gradient(circle,#00f7ff22 10%,transparent 11%),
+    radial-gradient(circle,#0066ff22 10%,transparent 11%);
+    background-size:80px 80px;
+    animation:bgMove 20s linear infinite;
+    z-index:-2;
+}
+
+@keyframes bgMove{
+    from{transform:translate(0,0);}
+    to{transform:translate(-200px,-200px);}
+}
+
+/* SIDEBAR */
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    height:100%;
+    width:250px;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(12px);
+    padding:30px 20px;
+}
+
+.sidebar h2{
+    color:#00eaff;
+    margin-bottom:30px;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    margin:18px 0;
+    opacity:0.8;
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    color:#00eaff;
+    transform:translateX(5px);
+}
+
+/* MAIN */
+.main{
+    margin-left:270px;
+    padding:40px;
+}
+
+/* HEADER */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.header h1{
+    font-size:32px;
+}
+
+.header span{
+    color:#00eaff;
+}
+
+/* CARDS */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    padding:25px;
+    border-radius:20px;
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 25px #00eaff55;
+}
+
+.card h3{
+    color:#00eaff;
+    margin-bottom:10px;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    margin-top:30px;
+    border-collapse:collapse;
+    background:rgba(255,255,255,0.05);
+    border-radius:15px;
+    overflow:hidden;
+}
+
+th,td{
+    padding:15px;
+    text-align:left;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+th{
+    background:rgba(0,234,255,0.1);
+    color:#00eaff;
+}
+
+/* BUTTON */
+.btn{
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    background:#00eaff;
+    font-weight:600;
+}
+
+.btn:hover{
+    box-shadow:0 0 20px #00eaff;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>FACULTY PANEL</h2>
+    <a href="#">Dashboard</a>
+    <a href="#">Student Attendance</a>
+    <a href="#">Lab Devices</a>
+    <a href="#">Upload Marks</a>
+    <a href="#">Reports</a>
+    <a href="#">Logout</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <div class="header">
+        <h1>Welcome, <span>Faculty</span></h1>
+        <button class="btn">New Report</button>
+    </div>
+
+    <!-- STATS -->
+    <div class="grid">
+
+        <div class="card">
+            <h3>Active Students</h3>
+            <p>120 Students Online</p>
+        </div>
+
+        <div class="card">
+            <h3>Lab Devices</h3>
+            <p>48 Devices Connected</p>
+        </div>
+
+        <div class="card">
+            <h3>Attendance</h3>
+            <p>Today's Rate: 92%</p>
+        </div>
+
+        <div class="card">
+            <h3>AI Alerts</h3>
+            <p>3 System Warnings</p>
+        </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <h2 style="margin-top:40px; color:#00eaff;">Recent Student Activity</h2>
+
+    <table>
+        <tr>
+            <th>Student</th>
+            <th>Lab</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        <tr>
+            <td>Aryan Shah</td>
+            <td>AI Lab</td>
+            <td>Active</td>
+            <td><button class="btn">View</button></td>
+        </tr>
+
+        <tr>
+            <td>Neha Patel</td>
+            <td>IoT Lab</td>
+            <td>Inactive</td>
+            <td><button class="btn">View</button></td>
+        </tr>
+
+        <tr>
+            <td>Rohan Mehta</td>
+            <td>Cloud Lab</td>
+            <td>Active</td>
+            <td><button class="btn">View</button></td>
+        </tr>
+
+    </table>
+
+</div>
+
+</body>
+</html>
